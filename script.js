@@ -73,9 +73,11 @@ function updateMaxNumber() {
 function addPrize() {
     const nameInput = document.getElementById('prizeName');
     const countInput = document.getElementById('prizeCount');
+    const drawCountInput = document.getElementById('prizeDrawCount');
     
     const name = nameInput.value.trim();
     const count = parseInt(countInput.value);
+    const drawCount = parseInt(drawCountInput.value);
     
     if (!name) {
         alert('请输入奖项名称！');
@@ -83,19 +85,31 @@ function addPrize() {
     }
     
     if (count < 1) {
-        alert('人数必须大于0！');
+        alert('总人数必须大于0！');
+        return;
+    }
+    
+    if (drawCount < 1) {
+        alert('每次抽取人数必须大于0！');
+        return;
+    }
+    
+    if (drawCount > count) {
+        alert('每次抽取人数不能大于总人数！');
         return;
     }
     
     prizes.push({
         name: name,
         count: count,
+        drawCount: drawCount,
         winners: [],
         completed: false
     });
     
     nameInput.value = '';
     countInput.value = '1';
+    drawCountInput.value = '1';
     
     updatePrizeList();
     saveToLocalStorage();
@@ -138,12 +152,14 @@ function updatePrizeList() {
         const isCompleted = prize.completed;
         const isCurrent = index === currentPrizeIndex;
         const className = isCompleted ? 'completed' : (isCurrent ? 'drawing' : '');
+        const drawCount = prize.drawCount || 1;
         
         return `
             <div class="prize-item ${className}">
                 <div class="prize-info">
                     <strong>${prize.name}</strong>
-                    <span>人数：${prize.count}</span>
+                    <span>总人数：${prize.count}</span>
+                    <span>每次抽取：${drawCount}人</span>
                     <span>已抽取：${prize.winners.length}/${prize.count}</span>
                     ${isCompleted ? '<span style="color: #28a745;">✓ 已完成</span>' : ''}
                     ${isCurrent ? '<span style="color: #ffc107;">● 抽奖中</span>' : ''}
@@ -183,10 +199,12 @@ function updateCurrentPrizeInfo() {
     
     const prize = prizes[currentPrizeIndex];
     const remaining = prize.count - prize.winners.length;
+    const drawCount = prize.drawCount || 1;
+    const thisRoundCount = Math.min(drawCount, remaining);
     
     infoDiv.innerHTML = `
         <p>当前抽取：<strong style="color: #667eea; font-size: 1.3em;">${prize.name}</strong></p>
-        <p>本次需抽取 <strong style="color: #dc3545;">${remaining}</strong> 人</p>
+        <p>剩余 <strong style="color: #dc3545;">${remaining}</strong> 人 | 本轮抽取 <strong style="color: #28a745;">${thisRoundCount}</strong> 人</p>
     `;
     
     document.getElementById('startBtn').disabled = false;
@@ -244,26 +262,41 @@ function stopLottery() {
     const display = document.getElementById('numberDisplay');
     display.classList.remove('rolling');
     
-    // 生成最终号码
-    const winnerNumber = generateRandomNumber();
+    const prize = prizes[currentPrizeIndex];
+    const remaining = prize.count - prize.winners.length;
+    const drawCount = prize.drawCount || 1;
+    const thisRoundCount = Math.min(drawCount, remaining);
     
-    if (winnerNumber === null) {
+    // 批量生成中奖号码
+    const winnerNumbers = [];
+    for (let i = 0; i < thisRoundCount; i++) {
+        const winnerNumber = generateRandomNumber();
+        if (winnerNumber === null) {
+            break;
+        }
+        winnerNumbers.push(winnerNumber);
+        usedNumbers.add(winnerNumber);
+        prize.winners.push(winnerNumber);
+        currentDrawnNumbers.push(winnerNumber);
+    }
+    
+    if (winnerNumbers.length === 0) {
         document.getElementById('startBtn').disabled = false;
         document.getElementById('stopBtn').disabled = true;
         return;
     }
     
-    // 显示中奖号码
-    display.textContent = String(winnerNumber).padStart(3, '0');
-    
-    // 添加到已使用号码和当前奖项
-    usedNumbers.add(winnerNumber);
-    const prize = prizes[currentPrizeIndex];
-    prize.winners.push(winnerNumber);
-    currentDrawnNumbers.push(winnerNumber);
+    // 显示中奖号码（如果只有一个就显示单个，多个就显示人数）
+    if (winnerNumbers.length === 1) {
+        display.textContent = String(winnerNumbers[0]).padStart(3, '0');
+    } else {
+        display.textContent = `${winnerNumbers.length}人`;
+    }
     
     // 更新显示
     updateCurrentWinners();
+    updateCurrentPrizeInfo();
+    updatePrizeList();
     
     // 检查是否完成
     if (prize.winners.length >= prize.count) {
