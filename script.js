@@ -4,6 +4,7 @@ let prizes = [];
 let usedNumbers = new Set();
 let currentPrizeIndex = -1;
 let currentDrawnNumbers = [];
+let currentRounds = []; // 记录每一轮的抽取结果
 let isDrawing = false;
 let drawInterval = null;
 let allResults = {};
@@ -183,8 +184,10 @@ function startPrizeDrawing(index) {
     
     currentPrizeIndex = index;
     currentDrawnNumbers = [];
+    currentRounds = [];
     updateCurrentPrizeInfo();
     updatePrizeList();
+    updateCurrentWinners();
 }
 
 // 更新当前奖项信息
@@ -286,11 +289,17 @@ function stopLottery() {
         return;
     }
     
-    // 显示中奖号码（如果只有一个就显示单个，多个就显示人数）
+    // 记录本轮抽取结果
+    currentRounds.push([...winnerNumbers]);
+    
+    // 显示所有中奖号码在抽奖框中
     if (winnerNumbers.length === 1) {
-        display.textContent = String(winnerNumbers[0]).padStart(3, '0');
+        display.innerHTML = `<div style="font-size: 1em;">${String(winnerNumbers[0]).padStart(3, '0')}</div>`;
     } else {
-        display.textContent = `${winnerNumbers.length}人`;
+        const numberHtml = winnerNumbers.map(num => 
+            `<span style="font-size: 0.4em; margin: 0 5px;">${String(num).padStart(3, '0')}</span>`
+        ).join('');
+        display.innerHTML = numberHtml;
     }
     
     // 更新显示
@@ -306,6 +315,7 @@ function stopLottery() {
             alert(`${prize.name}抽奖完成！`);
             currentPrizeIndex = -1;
             currentDrawnNumbers = [];
+            currentRounds = [];
             updateCurrentPrizeInfo();
             updatePrizeList();
             updateResults();
@@ -322,19 +332,27 @@ function stopLottery() {
 function updateCurrentWinners() {
     const winnersDiv = document.getElementById('currentWinners');
     
-    if (currentDrawnNumbers.length === 0) {
+    if (currentRounds.length === 0) {
         winnersDiv.innerHTML = '';
         return;
     }
     
-    winnersDiv.innerHTML = `
-        <h3>本轮已抽取：</h3>
-        <div class="winners-display">
-            ${currentDrawnNumbers.map(num => 
-                `<div class="winner-number">${String(num).padStart(3, '0')}</div>`
-            ).join('')}
-        </div>
-    `;
+    let html = '<h3>本轮已抽取：</h3>';
+    
+    currentRounds.forEach((roundNumbers, index) => {
+        html += `
+            <div style="margin-bottom: 15px;">
+                <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">第 ${index + 1} 次（${roundNumbers.length}人）</div>
+                <div class="winners-display">
+                    ${roundNumbers.map(num => 
+                        `<div class="winner-number">${String(num).padStart(3, '0')}</div>`
+                    ).join('')}
+                </div>
+            </div>
+        `;
+    });
+    
+    winnersDiv.innerHTML = html;
 }
 
 // 更新结果显示
@@ -397,6 +415,7 @@ function resetLottery() {
     currentPrizeIndex = -1;
     currentDrawnNumbers = [];
     allResults = {};
+    currentRounds = [];
     
     document.getElementById('numberDisplay').textContent = '000';
     document.getElementById('currentWinners').innerHTML = '';
