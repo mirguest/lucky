@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联欢会抽奖系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 联欢会抽奖系统</h1>
+        
+        <!-- 设置面板 -->
+        <div class="settings-panel">
+            <h2>⚙️ 抽奖设置</h2>
+            
+            <div class="setting-group">
+                <label for="maxNumber">入场券最大号码：</label>
+                <input type="number" id="maxNumber" value="100" min="1">
+                <button onclick="updateMaxNumber()">确认设置</button>
+            </div>
+
+            <div class="setting-group">
+                <h3>奖项设置</h3>
+                <div class="prize-input">
+                    <input type="text" id="prizeName" placeholder="奖项名称（如：特等奖）">
+                    <input type="number" id="prizeCount" placeholder="人数" min="1" value="1">
+                    <button onclick="addPrize()">添加奖项</button>
+                </div>
+            </div>
+
+            <div class="prize-list" id="prizeList"></div>
+        </div>
+
+        <!-- 抽奖区域 -->
+        <div class="lottery-panel">
+            <h2>🎲 开始抽奖</h2>
+            
+            <div class="current-prize-info" id="currentPrizeInfo">
+                <p>请先添加奖项</p>
+            </div>
+
+            <div class="lottery-display" id="lotteryDisplay">
+                <div class="number-display" id="numberDisplay">000</div>
+            </div>
+
+            <div class="lottery-controls">
+                <button id="startBtn" onclick="startLottery()" class="btn-primary">开始抽奖</button>
+                <button id="stopBtn" onclick="stopLottery()" class="btn-success" disabled>停止抽奖</button>
+                <button onclick="resetLottery()" class="btn-warning">重置所有</button>
+            </div>
+
+            <div class="current-winners" id="currentWinners"></div>
+        </div>
+
+        <!-- 结果面板 -->
+        <div class="results-panel">
+            <h2>📋 抽奖结果</h2>
+            <button onclick="exportResults()" class="btn-export">导出结果</button>
+            <div class="results-list" id="resultsList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 3em;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+}
+
+h3 {
+    color: #555;
+    margin: 15px 0 10px 0;
+    font-size: 1.1em;
+}
+
+.settings-panel,
+.lottery-panel,
+.results-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.setting-group {
+    margin-bottom: 20px;
+}
+
+.setting-group label {
+    display: inline-block;
+    margin-right: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+.setting-group input[type="number"] {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 120px;
+}
+
+.prize-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.prize-input input {
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.prize-input input[type="text"] {
+    flex: 2;
+}
+
+.prize-input input[type="number"] {
+    flex: 1;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.prize-input button,
+.setting-group button {
+    background: #667eea;
+    color: white;
+}
+
+.prize-input button:hover,
+.setting-group button:hover {
+    background: #5568d3;
+}
+
+.prize-list {
+    display: grid;
+    gap: 10px;
+}
+
+.prize-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.prize-item.completed {
+    background: #d4edda;
+    border-left-color: #28a745;
+}
+
+.prize-item.drawing {
+    background: #fff3cd;
+    border-left-color: #ffc107;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.prize-info {
+    flex: 1;
+}
+
+.prize-info strong {
+    color: #333;
+    font-size: 1.1em;
+}
+
+.prize-info span {
+    color: #666;
+    margin-left: 10px;
+}
+
+.prize-actions button {
+    padding: 6px 12px;
+    font-size: 14px;
+    margin-left: 5px;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.current-prize-info {
+    text-align: center;
+    padding: 20px;
+    background: #e7f3ff;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.current-prize-info p {
+    font-size: 1.3em;
+    color: #333;
+    font-weight: bold;
+}
+
+.lottery-display {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.number-display {
+    font-size: 8em;
+    font-weight: bold;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    font-family: 'Arial Black', Arial, sans-serif;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.number-display.rolling {
+    animation: roll 0.1s infinite;
+}
+
+@keyframes roll {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.lottery-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.lottery-controls button {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+.btn-primary {
+    background: #28a745;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #218838;
+}
+
+.btn-success {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: #c82333;
+}
+
+.btn-warning {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-warning:hover {
+    background: #e0a800;
+}
+
+.btn-export {
+    background: #17a2b8;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.btn-export:hover {
+    background: #138496;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.current-winners {
+    margin-top: 20px;
+}
+
+.winners-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.winner-number {
+    background: #28a745;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.5em;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.results-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.result-group {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.result-group h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.result-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.result-number {
+    background: #667eea;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+    
+    .number-display {
+        font-size: 4em;
+    }
+    
+    .lottery-controls {
+        flex-direction: column;
+    }
+    
+    .prize-input {
+        flex-direction: column;
+    }
+}
