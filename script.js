@@ -248,10 +248,28 @@ function startLottery() {
     const display = document.getElementById('numberDisplay');
     display.classList.add('rolling');
     
-    // 快速滚动号码
+    // 计算本轮要抽取的人数
+    const remaining = prize.count - prize.winners.length;
+    const drawCount = prize.drawCount || 1;
+    const thisRoundCount = Math.min(drawCount, remaining);
+    
+    // 快速滚动号码 - 根据人数显示多个或单个滚动数字
     drawInterval = setInterval(() => {
-        const randomNum = Math.floor(Math.random() * maxNumber) + 1;
-        display.textContent = String(randomNum).padStart(3, '0');
+        if (thisRoundCount === 1) {
+            // 单个号码，大字显示
+            const randomNum = Math.floor(Math.random() * maxNumber) + 1;
+            display.innerHTML = `<div style="font-size: 1em;">${String(randomNum).padStart(3, '0')}</div>`;
+        } else {
+            // 多个号码，并排显示
+            const numbers = [];
+            for (let i = 0; i < thisRoundCount; i++) {
+                numbers.push(Math.floor(Math.random() * maxNumber) + 1);
+            }
+            const numberHtml = numbers.map(num => 
+                `<span style="font-size: 0.4em; margin: 0 5px;">${String(num).padStart(3, '0')}</span>`
+            ).join('');
+            display.innerHTML = numberHtml;
+        }
     }, 50);
 }
 
