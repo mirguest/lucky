@@ -206,8 +206,11 @@ button:active {
     font-family: 'Arial Black', Arial, sans-serif;
     min-height: 150px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+    padding: 10px;
+    gap: 5px;
 }
 
 .number-display.rolling {

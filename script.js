@@ -253,6 +253,16 @@ function startLottery() {
     const drawCount = prize.drawCount || 1;
     const thisRoundCount = Math.min(drawCount, remaining);
     
+    // 根据人数动态调整字体大小
+    let fontSize = '1em';
+    if (thisRoundCount > 10) {
+        fontSize = '0.3em';
+    } else if (thisRoundCount > 5) {
+        fontSize = '0.35em';
+    } else if (thisRoundCount > 1) {
+        fontSize = '0.4em';
+    }
+    
     // 快速滚动号码 - 根据人数显示多个或单个滚动数字
     drawInterval = setInterval(() => {
         if (thisRoundCount === 1) {
@@ -266,7 +276,7 @@ function startLottery() {
                 numbers.push(Math.floor(Math.random() * maxNumber) + 1);
             }
             const numberHtml = numbers.map(num => 
-                `<span style="font-size: 0.4em; margin: 0 5px;">${String(num).padStart(3, '0')}</span>`
+                `<span style="font-size: ${fontSize}; margin: 2px 3px; display: inline-block;">${String(num).padStart(3, '0')}</span>`
             ).join('');
             display.innerHTML = numberHtml;
         }
@@ -310,12 +320,22 @@ function stopLottery() {
     // 记录本轮抽取结果
     currentRounds.push([...winnerNumbers]);
     
+    // 根据人数动态调整字体大小
+    let fontSize = '1em';
+    if (winnerNumbers.length > 10) {
+        fontSize = '0.3em';
+    } else if (winnerNumbers.length > 5) {
+        fontSize = '0.35em';
+    } else if (winnerNumbers.length > 1) {
+        fontSize = '0.4em';
+    }
+    
     // 显示所有中奖号码在抽奖框中
     if (winnerNumbers.length === 1) {
         display.innerHTML = `<div style="font-size: 1em;">${String(winnerNumbers[0]).padStart(3, '0')}</div>`;
     } else {
         const numberHtml = winnerNumbers.map(num => 
-            `<span style="font-size: 0.4em; margin: 0 5px;">${String(num).padStart(3, '0')}</span>`
+            `<span style="font-size: ${fontSize}; margin: 2px 3px; display: inline-block;">${String(num).padStart(3, '0')}</span>`
         ).join('');
         display.innerHTML = numberHtml;
     }
