@@ -8,12 +8,14 @@ let currentRounds = []; // 记录每一轮的抽取结果
 let isDrawing = false;
 let drawInterval = null;
 let allResults = {};
+let currentBackground = { type: 'default', value: '' };
 
 // 初始化
 document.addEventListener('DOMContentLoaded', function() {
     loadFromLocalStorage();
     updatePrizeList();
     updateResults();
+    loadBackground();
 });
 
 // 保存到本地存储
@@ -22,6 +24,7 @@ function saveToLocalStorage() {
     localStorage.setItem('lottery_prizes', JSON.stringify(prizes));
     localStorage.setItem('lottery_usedNumbers', JSON.stringify([...usedNumbers]));
     localStorage.setItem('lottery_allResults', JSON.stringify(allResults));
+    localStorage.setItem('lottery_background', JSON.stringify(currentBackground));
 }
 
 // 从本地存储加载
@@ -45,6 +48,61 @@ function loadFromLocalStorage() {
     const savedResults = localStorage.getItem('lottery_allResults');
     if (savedResults) {
         allResults = JSON.parse(savedResults);
+    }
+    
+    const savedBackground = localStorage.getItem('lottery_background');
+    if (savedBackground) {
+        currentBackground = JSON.parse(savedBackground);
+    }
+}
+
+// 背景管理功能
+function loadBackground() {
+    const select = document.getElementById('backgroundType');
+    select.value = currentBackground.type;
+    applyBackground();
+}
+
+function changeBackgroundType() {
+    const select = document.getElementById('backgroundType');
+    const imageInput = document.getElementById('backgroundImage');
+    
+    currentBackground.type = select.value;
+    
+    // 显示/隐藏相关控件
+    if (select.value === 'image') {
+        imageInput.style.display = 'inline-block';
+    } else {
+        imageInput.style.display = 'none';
+    }
+    
+    applyBackground();
+    saveToLocalStorage();
+}
+
+function applyImageBackground() {
+    const fileInput = document.getElementById('backgroundImage');
+    const file = fileInput.files[0];
+    
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            currentBackground.value = e.target.result;
+            applyBackground();
+            saveToLocalStorage();
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function applyBackground() {
+    const body = document.body;
+    
+    if (currentBackground.type === 'image' && currentBackground.value) {
+        body.style.background = `url('${currentBackground.value}') center/cover fixed`;
+    } else {
+        // 默认背景
+        body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
     }
 }
 
