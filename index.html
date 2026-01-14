@@ -28,6 +28,11 @@
                         </select>
                         <input type="file" id="backgroundImage" accept="image/*" style="display:none;" onchange="applyImageBackground()">
                     </div>
+                    <div class="opacity-control">
+                        <label for="panelOpacity">面板透明度：</label>
+                        <input type="range" id="panelOpacity" min="0" max="100" value="95" oninput="updatePanelOpacity()">
+                        <span id="opacityValue">95%</span>
+                    </div>
                 </div>
                 
                 <div class="setting-group">

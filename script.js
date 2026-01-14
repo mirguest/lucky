@@ -10,6 +10,7 @@ let drawInterval = null;
 let allResults = {};
 let currentBackground = { type: 'default', value: '' };
 let isSettingsCollapsed = false;
+let panelOpacity = 0.95;
 
 // 初始化
 document.addEventListener('DOMContentLoaded', function() {
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
     updateResults();
     loadBackground();
     loadSettingsState();
+    loadPanelOpacity();
 });
 
 // 折叠/展开设置面板
@@ -55,6 +57,7 @@ function saveToLocalStorage() {
     localStorage.setItem('lottery_usedNumbers', JSON.stringify([...usedNumbers]));
     localStorage.setItem('lottery_allResults', JSON.stringify(allResults));
     localStorage.setItem('lottery_background', JSON.stringify(currentBackground));
+    localStorage.setItem('lottery_panelOpacity', panelOpacity);
 }
 
 // 从本地存储加载
@@ -156,6 +159,37 @@ function applyBackground() {
         // 默认背景
         body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
     }
+}
+
+// 透明度管理功能
+function loadPanelOpacity() {
+    const savedOpacity = localStorage.getItem('lottery_panelOpacity');
+    if (savedOpacity) {
+        panelOpacity = parseFloat(savedOpacity);
+    }
+    const slider = document.getElementById('panelOpacity');
+    const display = document.getElementById('opacityValue');
+    slider.value = Math.round(panelOpacity * 100);
+    display.textContent = Math.round(panelOpacity * 100) + '%';
+    applyPanelOpacity();
+}
+
+function updatePanelOpacity() {
+    const slider = document.getElementById('panelOpacity');
+    const display = document.getElementById('opacityValue');
+    const value = parseInt(slider.value);
+    
+    panelOpacity = value / 100;
+    display.textContent = value + '%';
+    applyPanelOpacity();
+    localStorage.setItem('lottery_panelOpacity', panelOpacity);
+}
+
+function applyPanelOpacity() {
+    const panels = document.querySelectorAll('.settings-panel, .lottery-panel, .results-panel');
+    panels.forEach(panel => {
+        panel.style.background = `rgba(255, 255, 255, ${panelOpacity})`;
+    });
 }
 
 // 更新最大号码

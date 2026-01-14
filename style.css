@@ -69,10 +69,11 @@ h3 {
 .settings-panel,
 .lottery-panel,
 .results-panel {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 15px;
     padding: 25px;
     margin-bottom: 20px;
+    transition: background 0.3s ease;
     box-shadow: 0 8px 16px rgba(0,0,0,0.2);
 }
 
@@ -115,6 +116,35 @@ h3 {
     border: 2px solid #ddd;
     border-radius: 5px;
     font-size: 14px;
+}
+
+.opacity-control {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.opacity-control input[type="range"] {
+    flex: 1;
+    max-width: 200px;
+}
+
+.opacity-control span {
+    min-width: 45px;
+    font-weight: bold;
+    color: #555;
+}
+
+.opacity-control input[type="range"] {
+    flex: 1;
+    max-width: 200px;
+}
+
+.opacity-control span {
+    min-width: 45px;
+    font-weight: bold;
+    color: #555;
 }
 
 .setting-group input[type="number"] {
