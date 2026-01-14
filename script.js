@@ -83,7 +83,29 @@ function loadFromLocalStorage() {
     const savedBackground = localStorage.getItem('lottery_background');
     if (savedBackground) {
         currentBackground = JSON.parse(savedBackground);
+    } else {
+        // 第一次加载，尝试加载 background.jpg
+        checkDefaultBackgroundImage();
     }
+}
+
+// 检查默认背景图片
+function checkDefaultBackgroundImage() {
+    const img = new Image();
+    img.onload = function() {
+        // 图片存在，设置为背景
+        currentBackground = { type: 'image', value: 'background.jpg' };
+        const select = document.getElementById('backgroundType');
+        select.value = 'image';
+        applyBackground();
+        saveToLocalStorage();
+    };
+    img.onerror = function() {
+        // 图片不存在，使用默认背景
+        currentBackground = { type: 'default', value: '' };
+        applyBackground();
+    };
+    img.src = 'background.jpg';
 }
 
 // 背景管理功能
