@@ -377,7 +377,9 @@ function updateCurrentWinners() {
     
     let html = '<h3>本轮已抽取：</h3>';
     
-    currentRounds.forEach((roundNumbers, index) => {
+    // 倒序显示，最新抽取的在上方
+    [...currentRounds].reverse().forEach((roundNumbers, reverseIndex) => {
+        const index = currentRounds.length - 1 - reverseIndex;
         html += `
             <div style="margin-bottom: 15px;">
                 <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">第 ${index + 1} 次（${roundNumbers.length}人）</div>
