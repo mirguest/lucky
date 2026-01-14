@@ -12,35 +12,40 @@
         
         <!-- 设置面板 -->
         <div class="settings-panel">
-            <h2>⚙️ 抽奖设置</h2>
+            <h2 onclick="toggleSettings()" style="cursor: pointer;">
+                ⚙️ 抽奖设置 
+                <span id="toggleIcon" class="toggle-icon">▼</span>
+            </h2>
             
-            <div class="setting-group">
-                <h3>背景设置</h3>
-                <div class="background-selector">
-                    <label>选择背景样式：</label>
-                    <select id="backgroundType" onchange="changeBackgroundType()">
-                        <option value="default">默认</option>
-                        <option value="image">自定义图片</option>
-                    </select>
-                    <input type="file" id="backgroundImage" accept="image/*" style="display:none;" onchange="applyImageBackground()">
+            <div id="settingsContent" class="settings-content">
+                <div class="setting-group">
+                    <h3>背景设置</h3>
+                    <div class="background-selector">
+                        <label>选择背景样式：</label>
+                        <select id="backgroundType" onchange="changeBackgroundType()">
+                            <option value="default">默认</option>
+                            <option value="image">自定义图片</option>
+                        </select>
+                        <input type="file" id="backgroundImage" accept="image/*" style="display:none;" onchange="applyImageBackground()">
+                    </div>
                 </div>
-            </div>
-            
-            <div class="setting-group">
-                <label for="maxNumber">入场券最大号码：</label>
-                <input type="number" id="maxNumber" value="100" min="1">
-                <button onclick="updateMaxNumber()">确认设置</button>
-            </div>
+                
+                <div class="setting-group">
+                    <label for="maxNumber">入场券最大号码：</label>
+                    <input type="number" id="maxNumber" value="100" min="1">
+                    <button onclick="updateMaxNumber()">确认设置</button>
+                </div>
 
-            <div class="setting-group">
-                <h3>奖项设置</h3>
-                <div class="prize-input">
-                    <input type="text" id="prizeName" placeholder="奖项名称（如：特等奖）">
-                    <label for="prizeCount">总人数：</label>
-                    <input type="number" id="prizeCount" placeholder="总人数" min="1" value="1">
-                    <label for="prizeDrawCount">每次抽取：</label>
-                    <input type="number" id="prizeDrawCount" placeholder="每次抽取" min="1" value="1">
-                    <button onclick="addPrize()">添加奖项</button>
+                <div class="setting-group">
+                    <h3>奖项设置</h3>
+                    <div class="prize-input">
+                        <input type="text" id="prizeName" placeholder="奖项名称（如：特等奖）">
+                        <label for="prizeCount">总人数：</label>
+                        <input type="number" id="prizeCount" placeholder="总人数" min="1" value="1">
+                        <label for="prizeDrawCount">每次抽取：</label>
+                        <input type="number" id="prizeDrawCount" placeholder="每次抽取" min="1" value="1">
+                        <button onclick="addPrize()">添加奖项</button>
+                    </div>
                 </div>
             </div>
 

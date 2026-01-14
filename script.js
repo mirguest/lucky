@@ -9,6 +9,7 @@ let isDrawing = false;
 let drawInterval = null;
 let allResults = {};
 let currentBackground = { type: 'default', value: '' };
+let isSettingsCollapsed = false;
 
 // 初始化
 document.addEventListener('DOMContentLoaded', function() {
@@ -16,7 +17,36 @@ document.addEventListener('DOMContentLoaded', function() {
     updatePrizeList();
     updateResults();
     loadBackground();
+    loadSettingsState();
 });
+
+// 折叠/展开设置面板
+function toggleSettings() {
+    const content = document.getElementById('settingsContent');
+    const icon = document.getElementById('toggleIcon');
+    
+    isSettingsCollapsed = !isSettingsCollapsed;
+    
+    if (isSettingsCollapsed) {
+        content.classList.add('collapsed');
+        icon.classList.add('collapsed');
+    } else {
+        content.classList.remove('collapsed');
+        icon.classList.remove('collapsed');
+    }
+    
+    localStorage.setItem('lottery_settingsCollapsed', isSettingsCollapsed);
+}
+
+// 加载设置面板状态
+function loadSettingsState() {
+    const savedState = localStorage.getItem('lottery_settingsCollapsed');
+    if (savedState === 'true') {
+        isSettingsCollapsed = true;
+        document.getElementById('settingsContent').classList.add('collapsed');
+        document.getElementById('toggleIcon').classList.add('collapsed');
+    }
+}
 
 // 保存到本地存储
 function saveToLocalStorage() {

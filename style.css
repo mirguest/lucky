@@ -32,6 +32,32 @@ h2 {
     color: #333;
     margin-bottom: 20px;
     font-size: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+}
+
+.toggle-icon {
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+.toggle-icon.collapsed {
+    transform: rotate(-90deg);
+}
+
+.settings-content {
+    max-height: 1000px;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 1;
+}
+
+.settings-content.collapsed {
+    max-height: 0;
+    opacity: 0;
 }
 
 h3 {
