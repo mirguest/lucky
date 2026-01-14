@@ -69,6 +69,7 @@ h3 {
     display: flex;
     gap: 10px;
     margin-bottom: 15px;
+    align-items: center;
 }
 
 .prize-input input {
@@ -84,6 +85,12 @@ h3 {
 
 .prize-input input[type="number"] {
     flex: 1;
+}
+
+.prize-input label {
+    font-weight: bold;
+    color: #555;
+    white-space: nowrap;
 }
 
 button {
